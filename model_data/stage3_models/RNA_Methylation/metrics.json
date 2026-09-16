@@ -1,0 +1,165 @@
+{
+  "combination": "RNA_Methylation",
+  "n_train": 519,
+  "n_val": 107,
+  "n_test": 113,
+  "n_features": 8000,
+  "best_params": {
+    "n_estimators": 300,
+    "min_samples_leaf": 4,
+    "max_features": "sqrt",
+    "max_depth": 30
+  },
+  "cv_macro_f1_mean": 0.9242664225467132,
+  "cv_macro_f1_std": 0.03904638779791033,
+  "val": {
+    "accuracy": 0.8785046728971962,
+    "macro_f1": 0.8534427997842633,
+    "per_class_report": {
+      "Basal": {
+        "precision": 1.0,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.972972972972973,
+        "support": 19.0
+      },
+      "Her2": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 6.0
+      },
+      "LumA": {
+        "precision": 0.9482758620689655,
+        "recall": 0.873015873015873,
+        "f1-score": 0.9090909090909091,
+        "support": 63.0
+      },
+      "LumB": {
+        "precision": 0.6818181818181818,
+        "recall": 0.7894736842105263,
+        "f1-score": 0.7317073170731707,
+        "support": 19.0
+      },
+      "accuracy": 0.8785046728971962,
+      "macro avg": {
+        "precision": 0.8241901776384535,
+        "recall": 0.9024644945697577,
+        "f1-score": 0.8534427997842633,
+        "support": 107.0
+      },
+      "weighted avg": {
+        "precision": 0.8943544370550494,
+        "recall": 0.8785046728971962,
+        "f1-score": 0.8828191848934954,
+        "support": 107.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        18,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        55,
+        7
+      ],
+      [
+        0,
+        1,
+        3,
+        15
+      ]
+    ],
+    "labels": [
+      "Basal",
+      "Her2",
+      "LumA",
+      "LumB"
+    ]
+  },
+  "test": {
+    "accuracy": 0.8672566371681416,
+    "macro_f1": 0.8375901875901877,
+    "per_class_report": {
+      "Basal": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9523809523809523,
+        "support": 22.0
+      },
+      "Her2": {
+        "precision": 0.7777777777777778,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.7777777777777778,
+        "support": 9.0
+      },
+      "LumA": {
+        "precision": 0.9166666666666666,
+        "recall": 0.9016393442622951,
+        "f1-score": 0.9090909090909091,
+        "support": 61.0
+      },
+      "LumB": {
+        "precision": 0.6666666666666666,
+        "recall": 0.7619047619047619,
+        "f1-score": 0.7111111111111111,
+        "support": 21.0
+      },
+      "accuracy": 0.8672566371681416,
+      "macro avg": {
+        "precision": 0.8402777777777777,
+        "recall": 0.8376031982589359,
+        "f1-score": 0.8375901875901877,
+        "support": 113.0
+      },
+      "weighted avg": {
+        "precision": 0.8753687315634218,
+        "recall": 0.8672566371681416,
+        "f1-score": 0.8702677853120331,
+        "support": 113.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        20,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        7,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        55,
+        5
+      ],
+      [
+        0,
+        0,
+        5,
+        16
+      ]
+    ],
+    "labels": [
+      "Basal",
+      "Her2",
+      "LumA",
+      "LumB"
+    ]
+  }
+}

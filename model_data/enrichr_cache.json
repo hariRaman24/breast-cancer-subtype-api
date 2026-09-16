@@ -1,0 +1,51 @@
+{
+  "ANXA9|AURKA|BCL2|CDCA3|CST9|ECRG4|EXO1|FAM83D|GREB1|HMCN2|MBOAT1|NANOS1|NCOR2|RNF43|RRM2|SKA1|SPARCL1|TPX2|TTK|ZNF516": {
+    "SKA1": [
+      "mitotic spindle organization (GO:0007052) [GO_Biological_Process_2021, adj-p=0.0040]",
+      "microtubule cytoskeleton organization involved in mitosis (GO:1902850) [GO_Biological_Process_2021, adj-p=0.0338]",
+      "Cell Cycle R-HSA-1640170 [Reactome_2022, adj-p=0.0222]"
+    ],
+    "RNF43": [],
+    "ANXA9": [],
+    "NCOR2": [],
+    "ECRG4": [],
+    "FAM83D": [],
+    "TPX2": [
+      "mitotic spindle organization (GO:0007052) [GO_Biological_Process_2021, adj-p=0.0040]",
+      "regulation of signal transduction by p53 class mediator (GO:1901796) [GO_Biological_Process_2021, adj-p=0.0403]",
+      "Regulation Of TP53 Activity Thru Phosphorylation R-HSA-6804756 [Reactome_2022, adj-p=0.0129]",
+      "Cell Cycle R-HSA-1640170 [Reactome_2022, adj-p=0.0222]",
+      "Regulation Of TP53 Activity R-HSA-5633007 [Reactome_2022, adj-p=0.0222]"
+    ],
+    "RRM2": [
+      "Cell Cycle R-HSA-1640170 [Reactome_2022, adj-p=0.0222]"
+    ],
+    "EXO1": [
+      "regulation of signal transduction by p53 class mediator (GO:1901796) [GO_Biological_Process_2021, adj-p=0.0403]",
+      "Regulation Of TP53 Activity Thru Phosphorylation R-HSA-6804756 [Reactome_2022, adj-p=0.0129]",
+      "Cell Cycle R-HSA-1640170 [Reactome_2022, adj-p=0.0222]",
+      "Regulation Of TP53 Activity R-HSA-5633007 [Reactome_2022, adj-p=0.0222]"
+    ],
+    "AURKA": [
+      "mitotic spindle organization (GO:0007052) [GO_Biological_Process_2021, adj-p=0.0040]",
+      "microtubule cytoskeleton organization involved in mitosis (GO:1902850) [GO_Biological_Process_2021, adj-p=0.0338]",
+      "regulation of signal transduction by p53 class mediator (GO:1901796) [GO_Biological_Process_2021, adj-p=0.0403]",
+      "Regulation Of TP53 Activity Thru Phosphorylation R-HSA-6804756 [Reactome_2022, adj-p=0.0129]",
+      "Cell Cycle R-HSA-1640170 [Reactome_2022, adj-p=0.0222]",
+      "Regulation Of TP53 Activity R-HSA-5633007 [Reactome_2022, adj-p=0.0222]"
+    ],
+    "NANOS1": [],
+    "CDCA3": [],
+    "GREB1": [],
+    "TTK": [
+      "mitotic spindle organization (GO:0007052) [GO_Biological_Process_2021, adj-p=0.0040]",
+      "microtubule cytoskeleton organization involved in mitosis (GO:1902850) [GO_Biological_Process_2021, adj-p=0.0338]"
+    ],
+    "CST9": [],
+    "ZNF516": [],
+    "MBOAT1": [],
+    "BCL2": [],
+    "SPARCL1": [],
+    "HMCN2": []
+  }
+}

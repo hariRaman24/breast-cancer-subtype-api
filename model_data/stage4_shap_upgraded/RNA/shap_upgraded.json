@@ -1,0 +1,2070 @@
+{
+  "Basal": {
+    "n_predicted": 26,
+    "n_correct": 26,
+    "global_top_features": [
+      {
+        "feature": "RNA::ENSG00000280916.2",
+        "gene_or_probe_id": "ENSG00000280916",
+        "gene_symbol": "ENSG00000280916",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01901756479329973,
+        "mean_signed_shap": 0.01901756479329973,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000106541.12",
+        "gene_or_probe_id": "ENSG00000106541",
+        "gene_symbol": "AGR2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.017937346747326995,
+        "mean_signed_shap": 0.014665108081941615,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000115648.14",
+        "gene_or_probe_id": "ENSG00000115648",
+        "gene_symbol": "MLPH",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01774700112482657,
+        "mean_signed_shap": 0.01774700112482657,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000139865.16",
+        "gene_or_probe_id": "ENSG00000139865",
+        "gene_symbol": "TTC6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.016541688907601,
+        "mean_signed_shap": 0.016541688907601,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000054598.9",
+        "gene_or_probe_id": "ENSG00000054598",
+        "gene_symbol": "FOXC1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01567770868955951,
+        "mean_signed_shap": 0.01567770868955951,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000129514.8",
+        "gene_or_probe_id": "ENSG00000129514",
+        "gene_symbol": "FOXA1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.015604399981217805,
+        "mean_signed_shap": 0.015604399981217805,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000230882.1",
+        "gene_or_probe_id": "ENSG00000230882",
+        "gene_symbol": "ENSG00000230882",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.013007329702693103,
+        "mean_signed_shap": 0.013007329702693103,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000287914.1",
+        "gene_or_probe_id": "ENSG00000287914",
+        "gene_symbol": "ENSG00000287914",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01174198070364951,
+        "mean_signed_shap": 0.01174198070364951,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000160180.15",
+        "gene_or_probe_id": "ENSG00000160180",
+        "gene_symbol": "TFF3",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.011199294083334654,
+        "mean_signed_shap": 0.010510438326286812,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000091831.24",
+        "gene_or_probe_id": "ENSG00000091831",
+        "gene_symbol": "ESR1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.010810530021784191,
+        "mean_signed_shap": 0.010810530021784191,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000109436.8",
+        "gene_or_probe_id": "ENSG00000109436",
+        "gene_symbol": "TBC1D9",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.010223356493658676,
+        "mean_signed_shap": 0.010223356493658676,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000120262.10",
+        "gene_or_probe_id": "ENSG00000120262",
+        "gene_symbol": "CCDC170",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009988171210665538,
+        "mean_signed_shap": 0.009459288375425777,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000065371.17",
+        "gene_or_probe_id": "ENSG00000065371",
+        "gene_symbol": "ROPN1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009794672760208954,
+        "mean_signed_shap": 0.009123826361126316,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000167861.16",
+        "gene_or_probe_id": "ENSG00000167861",
+        "gene_symbol": "HID1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009485041502791617,
+        "mean_signed_shap": 0.008999590822446495,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000203688.6",
+        "gene_or_probe_id": "ENSG00000203688",
+        "gene_symbol": "LINC02487",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009409291020844186,
+        "mean_signed_shap": 0.007669284052415916,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000169083.18",
+        "gene_or_probe_id": "ENSG00000169083",
+        "gene_symbol": "AR",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.00924790276204213,
+        "mean_signed_shap": 0.008541534869590318,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000196208.14",
+        "gene_or_probe_id": "ENSG00000196208",
+        "gene_symbol": "GREB1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008802668523730057,
+        "mean_signed_shap": 0.006454361641010636,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000261175.6",
+        "gene_or_probe_id": "ENSG00000261175",
+        "gene_symbol": "LINC02188",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008633620535732604,
+        "mean_signed_shap": 0.008214098785382103,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000173890.17",
+        "gene_or_probe_id": "ENSG00000173890",
+        "gene_symbol": "GPR160",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008584296822960366,
+        "mean_signed_shap": 0.007458416373322219,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000154645.14",
+        "gene_or_probe_id": "ENSG00000154645",
+        "gene_symbol": "CHODL",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008359308498904575,
+        "mean_signed_shap": 0.007395899303080241,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      }
+    ],
+    "correct_only_top_features": [
+      {
+        "feature": "RNA::ENSG00000280916.2",
+        "gene_or_probe_id": "ENSG00000280916",
+        "gene_symbol": "ENSG00000280916",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01901756479329973,
+        "mean_signed_shap": 0.01901756479329973,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000106541.12",
+        "gene_or_probe_id": "ENSG00000106541",
+        "gene_symbol": "AGR2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.017937346747326995,
+        "mean_signed_shap": 0.014665108081941615,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000115648.14",
+        "gene_or_probe_id": "ENSG00000115648",
+        "gene_symbol": "MLPH",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01774700112482657,
+        "mean_signed_shap": 0.01774700112482657,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000139865.16",
+        "gene_or_probe_id": "ENSG00000139865",
+        "gene_symbol": "TTC6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.016541688907601,
+        "mean_signed_shap": 0.016541688907601,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000054598.9",
+        "gene_or_probe_id": "ENSG00000054598",
+        "gene_symbol": "FOXC1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01567770868955951,
+        "mean_signed_shap": 0.01567770868955951,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000129514.8",
+        "gene_or_probe_id": "ENSG00000129514",
+        "gene_symbol": "FOXA1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.015604399981217805,
+        "mean_signed_shap": 0.015604399981217805,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000230882.1",
+        "gene_or_probe_id": "ENSG00000230882",
+        "gene_symbol": "ENSG00000230882",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.013007329702693103,
+        "mean_signed_shap": 0.013007329702693103,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000287914.1",
+        "gene_or_probe_id": "ENSG00000287914",
+        "gene_symbol": "ENSG00000287914",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01174198070364951,
+        "mean_signed_shap": 0.01174198070364951,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000160180.15",
+        "gene_or_probe_id": "ENSG00000160180",
+        "gene_symbol": "TFF3",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.011199294083334654,
+        "mean_signed_shap": 0.010510438326286812,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000091831.24",
+        "gene_or_probe_id": "ENSG00000091831",
+        "gene_symbol": "ESR1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.010810530021784191,
+        "mean_signed_shap": 0.010810530021784191,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000109436.8",
+        "gene_or_probe_id": "ENSG00000109436",
+        "gene_symbol": "TBC1D9",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.010223356493658676,
+        "mean_signed_shap": 0.010223356493658676,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000120262.10",
+        "gene_or_probe_id": "ENSG00000120262",
+        "gene_symbol": "CCDC170",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009988171210665538,
+        "mean_signed_shap": 0.009459288375425777,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000065371.17",
+        "gene_or_probe_id": "ENSG00000065371",
+        "gene_symbol": "ROPN1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009794672760208954,
+        "mean_signed_shap": 0.009123826361126316,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000167861.16",
+        "gene_or_probe_id": "ENSG00000167861",
+        "gene_symbol": "HID1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009485041502791617,
+        "mean_signed_shap": 0.008999590822446495,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000203688.6",
+        "gene_or_probe_id": "ENSG00000203688",
+        "gene_symbol": "LINC02487",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009409291020844186,
+        "mean_signed_shap": 0.007669284052415916,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000169083.18",
+        "gene_or_probe_id": "ENSG00000169083",
+        "gene_symbol": "AR",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.00924790276204213,
+        "mean_signed_shap": 0.008541534869590318,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000196208.14",
+        "gene_or_probe_id": "ENSG00000196208",
+        "gene_symbol": "GREB1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008802668523730057,
+        "mean_signed_shap": 0.006454361641010636,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000261175.6",
+        "gene_or_probe_id": "ENSG00000261175",
+        "gene_symbol": "LINC02188",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008633620535732604,
+        "mean_signed_shap": 0.008214098785382103,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000173890.17",
+        "gene_or_probe_id": "ENSG00000173890",
+        "gene_symbol": "GPR160",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008584296822960366,
+        "mean_signed_shap": 0.007458416373322219,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000154645.14",
+        "gene_or_probe_id": "ENSG00000154645",
+        "gene_symbol": "CHODL",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008359308498904575,
+        "mean_signed_shap": 0.007395899303080241,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      }
+    ]
+  },
+  "Her2": {
+    "n_predicted": 14,
+    "n_correct": 11,
+    "global_top_features": [
+      {
+        "feature": "RNA::ENSG00000091831.24",
+        "gene_or_probe_id": "ENSG00000091831",
+        "gene_symbol": "ESR1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.018505849111074734,
+        "mean_signed_shap": 0.016609309009413223,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000120262.10",
+        "gene_or_probe_id": "ENSG00000120262",
+        "gene_symbol": "CCDC170",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.017012723615004326,
+        "mean_signed_shap": 0.009753612189788905,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000196208.14",
+        "gene_or_probe_id": "ENSG00000196208",
+        "gene_symbol": "GREB1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.011409608317489989,
+        "mean_signed_shap": 0.010597824451940711,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000287914.1",
+        "gene_or_probe_id": "ENSG00000287914",
+        "gene_symbol": "ENSG00000287914",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01126509611395494,
+        "mean_signed_shap": 0.006813211223297789,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000141424.13",
+        "gene_or_probe_id": "ENSG00000141424",
+        "gene_symbol": "SLC39A6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008562896693294485,
+        "mean_signed_shap": 0.005005986651155502,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000134533.6",
+        "gene_or_probe_id": "ENSG00000134533",
+        "gene_symbol": "RERG",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008349855205619885,
+        "mean_signed_shap": -0.0011501689410984037,
+        "direction": "away",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000170893.4",
+        "gene_or_probe_id": "ENSG00000170893",
+        "gene_symbol": "TRH",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007791779197345092,
+        "mean_signed_shap": 0.006739571188776135,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000140443.15",
+        "gene_or_probe_id": "ENSG00000140443",
+        "gene_symbol": "IGF1R",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007338043164313935,
+        "mean_signed_shap": 0.006297296556280495,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "PI3K-Akt signaling pathway",
+          "MAPK signaling pathway",
+          "HIF-1 signaling pathway",
+          "Adherens junction"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000134830.6",
+        "gene_or_probe_id": "ENSG00000134830",
+        "gene_symbol": "C5AR2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007253664641302238,
+        "mean_signed_shap": 0.006394886547823113,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000172197.11",
+        "gene_or_probe_id": "ENSG00000172197",
+        "gene_symbol": "MBOAT1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0071580686517042505,
+        "mean_signed_shap": 0.005413331434064311,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000134759.14",
+        "gene_or_probe_id": "ENSG00000134759",
+        "gene_symbol": "ELP2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007153475662909127,
+        "mean_signed_shap": 0.005304128019773894,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000109436.8",
+        "gene_or_probe_id": "ENSG00000109436",
+        "gene_symbol": "TBC1D9",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0071370559336732435,
+        "mean_signed_shap": 0.0031579027255621843,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000134352.20",
+        "gene_or_probe_id": "ENSG00000134352",
+        "gene_symbol": "IL6ST",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0065172605334862825,
+        "mean_signed_shap": 0.003890133058899562,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer"
+        ],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000107485.18",
+        "gene_or_probe_id": "ENSG00000107485",
+        "gene_symbol": "GATA3",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006137237404573502,
+        "mean_signed_shap": 0.00323238648089061,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000287354.1",
+        "gene_or_probe_id": "ENSG00000287354",
+        "gene_symbol": "LOC124904503",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005910837730598104,
+        "mean_signed_shap": 0.0053083050647358115,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000169083.18",
+        "gene_or_probe_id": "ENSG00000169083",
+        "gene_symbol": "AR",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005298214407720095,
+        "mean_signed_shap": 0.005298214407720095,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer"
+        ],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000135480.16",
+        "gene_or_probe_id": "ENSG00000135480",
+        "gene_symbol": "KRT7",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005130291275588675,
+        "mean_signed_shap": 0.0014587819339946084,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000187720.14",
+        "gene_or_probe_id": "ENSG00000187720",
+        "gene_symbol": "THSD4",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005077875936218741,
+        "mean_signed_shap": 0.00238740265039961,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "TGF-beta signaling pathway"
+        ],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000151715.8",
+        "gene_or_probe_id": "ENSG00000151715",
+        "gene_symbol": "TMEM45B",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005053297921977023,
+        "mean_signed_shap": 0.0034467054858942545,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000115648.14",
+        "gene_or_probe_id": "ENSG00000115648",
+        "gene_symbol": "MLPH",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0048517287851667975,
+        "mean_signed_shap": 0.0048517287851667975,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      }
+    ],
+    "correct_only_top_features": [
+      {
+        "feature": "RNA::ENSG00000091831.24",
+        "gene_or_probe_id": "ENSG00000091831",
+        "gene_symbol": "ESR1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.020270049193193897,
+        "mean_signed_shap": 0.020270049193193897,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000120262.10",
+        "gene_or_probe_id": "ENSG00000120262",
+        "gene_symbol": "CCDC170",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01700864442038176,
+        "mean_signed_shap": 0.013721379502064422,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000196208.14",
+        "gene_or_probe_id": "ENSG00000196208",
+        "gene_symbol": "GREB1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.012724858528448181,
+        "mean_signed_shap": 0.012724858528448181,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000287914.1",
+        "gene_or_probe_id": "ENSG00000287914",
+        "gene_symbol": "ENSG00000287914",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.011376696996587913,
+        "mean_signed_shap": 0.010351795686893777,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000134533.6",
+        "gene_or_probe_id": "ENSG00000134533",
+        "gene_symbol": "RERG",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.00914288319551621,
+        "mean_signed_shap": -0.002948056627579794,
+        "direction": "away",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000141424.13",
+        "gene_or_probe_id": "ENSG00000141424",
+        "gene_symbol": "SLC39A6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008867031443112388,
+        "mean_signed_shap": 0.005497451252489044,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000170893.4",
+        "gene_or_probe_id": "ENSG00000170893",
+        "gene_symbol": "TRH",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008555093337547186,
+        "mean_signed_shap": 0.007612647930630928,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000172197.11",
+        "gene_or_probe_id": "ENSG00000172197",
+        "gene_symbol": "MBOAT1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007443986528676264,
+        "mean_signed_shap": 0.00587417057998392,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000140443.15",
+        "gene_or_probe_id": "ENSG00000140443",
+        "gene_symbol": "IGF1R",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007400926402593502,
+        "mean_signed_shap": 0.007164204813844871,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "PI3K-Akt signaling pathway",
+          "MAPK signaling pathway",
+          "HIF-1 signaling pathway",
+          "Adherens junction"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000134830.6",
+        "gene_or_probe_id": "ENSG00000134830",
+        "gene_symbol": "C5AR2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007153223242940268,
+        "mean_signed_shap": 0.006060232942148653,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000134759.14",
+        "gene_or_probe_id": "ENSG00000134759",
+        "gene_symbol": "ELP2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007012423924448243,
+        "mean_signed_shap": 0.004658708742276129,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000134352.20",
+        "gene_or_probe_id": "ENSG00000134352",
+        "gene_symbol": "IL6ST",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006852435706956087,
+        "mean_signed_shap": 0.0035088189211184423,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer"
+        ],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000109436.8",
+        "gene_or_probe_id": "ENSG00000109436",
+        "gene_symbol": "TBC1D9",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006524350761896091,
+        "mean_signed_shap": 0.0023840734527102695,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000107485.18",
+        "gene_or_probe_id": "ENSG00000107485",
+        "gene_symbol": "GATA3",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006119698161683513,
+        "mean_signed_shap": 0.0030113148823832283,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000287354.1",
+        "gene_or_probe_id": "ENSG00000287354",
+        "gene_symbol": "LOC124904503",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005883740498757856,
+        "mean_signed_shap": 0.005116880742205848,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000135480.16",
+        "gene_or_probe_id": "ENSG00000135480",
+        "gene_symbol": "KRT7",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005440387760013781,
+        "mean_signed_shap": 0.0007675576888940606,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000151715.8",
+        "gene_or_probe_id": "ENSG00000151715",
+        "gene_symbol": "TMEM45B",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005291489935967299,
+        "mean_signed_shap": 0.0037115937240117356,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000169083.18",
+        "gene_or_probe_id": "ENSG00000169083",
+        "gene_symbol": "AR",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.004906792311031766,
+        "mean_signed_shap": 0.004906792311031766,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer"
+        ],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000139910.20",
+        "gene_or_probe_id": "ENSG00000139910",
+        "gene_symbol": "NOVA1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.004864105884655712,
+        "mean_signed_shap": 0.000561282626500241,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000130045.16",
+        "gene_or_probe_id": "ENSG00000130045",
+        "gene_symbol": "NXNL2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0048415813059252385,
+        "mean_signed_shap": 0.0048415813059252385,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      }
+    ]
+  },
+  "LumA": {
+    "n_predicted": 84,
+    "n_correct": 78,
+    "global_top_features": [
+      {
+        "feature": "RNA::ENSG00000174371.17",
+        "gene_or_probe_id": "ENSG00000174371",
+        "gene_symbol": "EXO1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.011235402710980037,
+        "mean_signed_shap": 0.009319167543648735,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000091831.24",
+        "gene_or_probe_id": "ENSG00000091831",
+        "gene_symbol": "ESR1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.00975172787663343,
+        "mean_signed_shap": 0.009379736923910633,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000120262.10",
+        "gene_or_probe_id": "ENSG00000120262",
+        "gene_symbol": "CCDC170",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009675616013962449,
+        "mean_signed_shap": 0.00892936903649821,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000087586.18",
+        "gene_or_probe_id": "ENSG00000087586",
+        "gene_symbol": "AURKA",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008671786978748522,
+        "mean_signed_shap": 0.007418262251950626,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000138180.16",
+        "gene_or_probe_id": "ENSG00000138180",
+        "gene_symbol": "CEP55",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008300365370880169,
+        "mean_signed_shap": 0.0069216233960194785,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000115163.15",
+        "gene_or_probe_id": "ENSG00000115163",
+        "gene_symbol": "CENPA",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007938417816126423,
+        "mean_signed_shap": 0.006757054272476006,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000196208.14",
+        "gene_or_probe_id": "ENSG00000196208",
+        "gene_symbol": "GREB1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0075868329777027356,
+        "mean_signed_shap": 0.005513463016718705,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000094804.12",
+        "gene_or_probe_id": "ENSG00000094804",
+        "gene_symbol": "CDC6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0074045542409722906,
+        "mean_signed_shap": 0.003836504885580037,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Cell cycle"
+        ],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000175356.14",
+        "gene_or_probe_id": "ENSG00000175356",
+        "gene_symbol": "SCUBE2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006747143497633844,
+        "mean_signed_shap": 0.0048418469187309675,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000171848.16",
+        "gene_or_probe_id": "ENSG00000171848",
+        "gene_symbol": "RRM2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006694076731951144,
+        "mean_signed_shap": 0.006182898327444318,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "p53 signaling pathway"
+        ],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000093009.11",
+        "gene_or_probe_id": "ENSG00000093009",
+        "gene_symbol": "CDC45",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006664999384293314,
+        "mean_signed_shap": 0.005504050501488126,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Cell cycle"
+        ],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000075218.19",
+        "gene_or_probe_id": "ENSG00000075218",
+        "gene_symbol": "GTSE1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006333322544959297,
+        "mean_signed_shap": 0.005373105361409786,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "p53 signaling pathway"
+        ],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000143228.13",
+        "gene_or_probe_id": "ENSG00000143228",
+        "gene_symbol": "NUF2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006293679421899068,
+        "mean_signed_shap": 0.005303105679175974,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000287914.1",
+        "gene_or_probe_id": "ENSG00000287914",
+        "gene_symbol": "ENSG00000287914",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006050690605948074,
+        "mean_signed_shap": 0.005510160584891488,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000134352.20",
+        "gene_or_probe_id": "ENSG00000134352",
+        "gene_symbol": "IL6ST",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005607667935246024,
+        "mean_signed_shap": 0.004654087338386817,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer"
+        ],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000088325.16",
+        "gene_or_probe_id": "ENSG00000088325",
+        "gene_symbol": "TPX2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005595261799900837,
+        "mean_signed_shap": 0.004210478971812333,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000068489.13",
+        "gene_or_probe_id": "ENSG00000068489",
+        "gene_symbol": "PRR11",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005499649071587796,
+        "mean_signed_shap": 0.004028713582401895,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000109805.10",
+        "gene_or_probe_id": "ENSG00000109805",
+        "gene_symbol": "NCAPG",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005389463852277819,
+        "mean_signed_shap": 0.00502446551884808,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000101447.15",
+        "gene_or_probe_id": "ENSG00000101447",
+        "gene_symbol": "FAM83D",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005091651959733393,
+        "mean_signed_shap": 0.00435916719727626,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000109436.8",
+        "gene_or_probe_id": "ENSG00000109436",
+        "gene_symbol": "TBC1D9",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005078176071686412,
+        "mean_signed_shap": 0.004494922574507475,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      }
+    ],
+    "correct_only_top_features": [
+      {
+        "feature": "RNA::ENSG00000174371.17",
+        "gene_or_probe_id": "ENSG00000174371",
+        "gene_symbol": "EXO1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.011441343498592434,
+        "mean_signed_shap": 0.009548806225906818,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000091831.24",
+        "gene_or_probe_id": "ENSG00000091831",
+        "gene_symbol": "ESR1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009813229564044939,
+        "mean_signed_shap": 0.009412623922651159,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000120262.10",
+        "gene_or_probe_id": "ENSG00000120262",
+        "gene_symbol": "CCDC170",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.009809426416200384,
+        "mean_signed_shap": 0.00900577582508505,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000087586.18",
+        "gene_or_probe_id": "ENSG00000087586",
+        "gene_symbol": "AURKA",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008875789110410108,
+        "mean_signed_shap": 0.007630703780276584,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000138180.16",
+        "gene_or_probe_id": "ENSG00000138180",
+        "gene_symbol": "CEP55",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008337739884268114,
+        "mean_signed_shap": 0.007189271547424192,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000115163.15",
+        "gene_or_probe_id": "ENSG00000115163",
+        "gene_symbol": "CENPA",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007876478361358552,
+        "mean_signed_shap": 0.006795704434810774,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000196208.14",
+        "gene_or_probe_id": "ENSG00000196208",
+        "gene_symbol": "GREB1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007690733047878369,
+        "mean_signed_shap": 0.005569418728799512,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000094804.12",
+        "gene_or_probe_id": "ENSG00000094804",
+        "gene_symbol": "CDC6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007555422725079113,
+        "mean_signed_shap": 0.0042911368374561705,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Cell cycle"
+        ],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000175356.14",
+        "gene_or_probe_id": "ENSG00000175356",
+        "gene_symbol": "SCUBE2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006877501067572194,
+        "mean_signed_shap": 0.0051160320972937386,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000171848.16",
+        "gene_or_probe_id": "ENSG00000171848",
+        "gene_symbol": "RRM2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006723190125376424,
+        "mean_signed_shap": 0.006243842850356379,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "p53 signaling pathway"
+        ],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000093009.11",
+        "gene_or_probe_id": "ENSG00000093009",
+        "gene_symbol": "CDC45",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.00666315868681066,
+        "mean_signed_shap": 0.005601120505293484,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Cell cycle"
+        ],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000075218.19",
+        "gene_or_probe_id": "ENSG00000075218",
+        "gene_symbol": "GTSE1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006272901751758924,
+        "mean_signed_shap": 0.005370230111807286,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "p53 signaling pathway"
+        ],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000143228.13",
+        "gene_or_probe_id": "ENSG00000143228",
+        "gene_symbol": "NUF2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006246514223547226,
+        "mean_signed_shap": 0.005308807514949528,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000287914.1",
+        "gene_or_probe_id": "ENSG00000287914",
+        "gene_symbol": "ENSG00000287914",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.006058898473557786,
+        "mean_signed_shap": 0.005476789220112232,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000134352.20",
+        "gene_or_probe_id": "ENSG00000134352",
+        "gene_symbol": "IL6ST",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005669088372496217,
+        "mean_signed_shap": 0.004744383094340885,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer"
+        ],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000068489.13",
+        "gene_or_probe_id": "ENSG00000068489",
+        "gene_symbol": "PRR11",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005664775611016928,
+        "mean_signed_shap": 0.00440186357750513,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000088325.16",
+        "gene_or_probe_id": "ENSG00000088325",
+        "gene_symbol": "TPX2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005601947788388058,
+        "mean_signed_shap": 0.004159060917953387,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000109805.10",
+        "gene_or_probe_id": "ENSG00000109805",
+        "gene_symbol": "NCAPG",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005489972895858521,
+        "mean_signed_shap": 0.0050968977675495694,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000109436.8",
+        "gene_or_probe_id": "ENSG00000109436",
+        "gene_symbol": "TBC1D9",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005215396774170731,
+        "mean_signed_shap": 0.004623806999390675,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000101447.15",
+        "gene_or_probe_id": "ENSG00000101447",
+        "gene_symbol": "FAM83D",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005076763508250278,
+        "mean_signed_shap": 0.004287933764065675,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      }
+    ]
+  },
+  "LumB": {
+    "n_predicted": 34,
+    "n_correct": 25,
+    "global_top_features": [
+      {
+        "feature": "RNA::ENSG00000091831.24",
+        "gene_or_probe_id": "ENSG00000091831",
+        "gene_symbol": "ESR1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.012191259520736745,
+        "mean_signed_shap": 0.011013982321476542,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000287914.1",
+        "gene_or_probe_id": "ENSG00000287914",
+        "gene_symbol": "ENSG00000287914",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.012057667396903182,
+        "mean_signed_shap": 0.011491549493097056,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000120262.10",
+        "gene_or_probe_id": "ENSG00000120262",
+        "gene_symbol": "CCDC170",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0101590486236791,
+        "mean_signed_shap": 0.006253676807791785,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000196208.14",
+        "gene_or_probe_id": "ENSG00000196208",
+        "gene_symbol": "GREB1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008025052963872126,
+        "mean_signed_shap": 0.006929766262233504,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000174371.17",
+        "gene_or_probe_id": "ENSG00000174371",
+        "gene_symbol": "EXO1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0070849632672948725,
+        "mean_signed_shap": 0.004688252137468279,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000141424.13",
+        "gene_or_probe_id": "ENSG00000141424",
+        "gene_symbol": "SLC39A6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005677530556145958,
+        "mean_signed_shap": 0.003897997729022194,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000094804.12",
+        "gene_or_probe_id": "ENSG00000094804",
+        "gene_symbol": "CDC6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005570865767042875,
+        "mean_signed_shap": 0.004583359935351854,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Cell cycle"
+        ],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000109436.8",
+        "gene_or_probe_id": "ENSG00000109436",
+        "gene_symbol": "TBC1D9",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.00537765946311252,
+        "mean_signed_shap": 0.004902821728906635,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000138180.16",
+        "gene_or_probe_id": "ENSG00000138180",
+        "gene_symbol": "CEP55",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005230095569009135,
+        "mean_signed_shap": 0.0038921687648069718,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000115163.15",
+        "gene_or_probe_id": "ENSG00000115163",
+        "gene_symbol": "CENPA",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005153501710450042,
+        "mean_signed_shap": 0.004344029349959662,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000075218.19",
+        "gene_or_probe_id": "ENSG00000075218",
+        "gene_symbol": "GTSE1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005127066682792612,
+        "mean_signed_shap": 0.002949759818057914,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "p53 signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000109805.10",
+        "gene_or_probe_id": "ENSG00000109805",
+        "gene_symbol": "NCAPG",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0045899118856439726,
+        "mean_signed_shap": 0.00285119440096364,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000146476.11",
+        "gene_or_probe_id": "ENSG00000146476",
+        "gene_symbol": "ARMT1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.004091595525441352,
+        "mean_signed_shap": 0.003971056905808273,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000143228.13",
+        "gene_or_probe_id": "ENSG00000143228",
+        "gene_symbol": "NUF2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.004026608218872293,
+        "mean_signed_shap": 0.0021904174085192255,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000093009.11",
+        "gene_or_probe_id": "ENSG00000093009",
+        "gene_symbol": "CDC45",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0038497994831009612,
+        "mean_signed_shap": 0.002959379587949536,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Cell cycle"
+        ],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000117650.13",
+        "gene_or_probe_id": "ENSG00000117650",
+        "gene_symbol": "NEK2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.003821277121274174,
+        "mean_signed_shap": 0.0028026014327398917,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000134533.6",
+        "gene_or_probe_id": "ENSG00000134533",
+        "gene_symbol": "RERG",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0038167740957996336,
+        "mean_signed_shap": 0.0038167740957996336,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000145386.11",
+        "gene_or_probe_id": "ENSG00000145386",
+        "gene_symbol": "CCNA2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0038061017689496406,
+        "mean_signed_shap": 0.003640004606475115,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Cell cycle"
+        ],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000087586.18",
+        "gene_or_probe_id": "ENSG00000087586",
+        "gene_symbol": "AURKA",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0037668756807903003,
+        "mean_signed_shap": 0.002566453026400793,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000139865.16",
+        "gene_or_probe_id": "ENSG00000139865",
+        "gene_symbol": "TTC6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.003756876800351767,
+        "mean_signed_shap": 0.003756876800351767,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      }
+    ],
+    "correct_only_top_features": [
+      {
+        "feature": "RNA::ENSG00000091831.24",
+        "gene_or_probe_id": "ENSG00000091831",
+        "gene_symbol": "ESR1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.012470999067479688,
+        "mean_signed_shap": 0.012470999067479688,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Breast cancer",
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000287914.1",
+        "gene_or_probe_id": "ENSG00000287914",
+        "gene_symbol": "ENSG00000287914",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01217736832169175,
+        "mean_signed_shap": 0.01217736832169175,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000120262.10",
+        "gene_or_probe_id": "ENSG00000120262",
+        "gene_symbol": "CCDC170",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.01053624039354721,
+        "mean_signed_shap": 0.0066989347028721166,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000196208.14",
+        "gene_or_probe_id": "ENSG00000196208",
+        "gene_symbol": "GREB1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.008312184773916107,
+        "mean_signed_shap": 0.006902175219587689,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Estrogen signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000174371.17",
+        "gene_or_probe_id": "ENSG00000174371",
+        "gene_symbol": "EXO1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.007391652178738298,
+        "mean_signed_shap": 0.0056640816197460276,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000141424.13",
+        "gene_or_probe_id": "ENSG00000141424",
+        "gene_symbol": "SLC39A6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0059196173358103486,
+        "mean_signed_shap": 0.00464397391130046,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000094804.12",
+        "gene_or_probe_id": "ENSG00000094804",
+        "gene_symbol": "CDC6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005533422527234766,
+        "mean_signed_shap": 0.0046926929972265575,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Cell cycle"
+        ],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000115163.15",
+        "gene_or_probe_id": "ENSG00000115163",
+        "gene_symbol": "CENPA",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005496683531203338,
+        "mean_signed_shap": 0.004534133626387699,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000109436.8",
+        "gene_or_probe_id": "ENSG00000109436",
+        "gene_symbol": "TBC1D9",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.005493648456663815,
+        "mean_signed_shap": 0.005493648456663815,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.4
+      },
+      {
+        "feature": "RNA::ENSG00000075218.19",
+        "gene_or_probe_id": "ENSG00000075218",
+        "gene_symbol": "GTSE1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.00542363483247126,
+        "mean_signed_shap": 0.002696916014067614,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "p53 signaling pathway"
+        ],
+        "cv_stability": 1.0
+      },
+      {
+        "feature": "RNA::ENSG00000138180.16",
+        "gene_or_probe_id": "ENSG00000138180",
+        "gene_symbol": "CEP55",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0054035677167312305,
+        "mean_signed_shap": 0.0054035677167312305,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000109805.10",
+        "gene_or_probe_id": "ENSG00000109805",
+        "gene_symbol": "NCAPG",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.004714358726605679,
+        "mean_signed_shap": 0.0035926303065651633,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.2
+      },
+      {
+        "feature": "RNA::ENSG00000146476.11",
+        "gene_or_probe_id": "ENSG00000146476",
+        "gene_symbol": "ARMT1",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.004187917720224553,
+        "mean_signed_shap": 0.004187917720224553,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.8
+      },
+      {
+        "feature": "RNA::ENSG00000171848.16",
+        "gene_or_probe_id": "ENSG00000171848",
+        "gene_symbol": "RRM2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.0040983167363212525,
+        "mean_signed_shap": 0.0007874962871506471,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "p53 signaling pathway"
+        ],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000143228.13",
+        "gene_or_probe_id": "ENSG00000143228",
+        "gene_symbol": "NUF2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.004022617374729978,
+        "mean_signed_shap": 0.0032335970139735766,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000145386.11",
+        "gene_or_probe_id": "ENSG00000145386",
+        "gene_symbol": "CCNA2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.003943566211248685,
+        "mean_signed_shap": 0.003865682303075651,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Pathways in cancer",
+          "Cell cycle"
+        ],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000139865.16",
+        "gene_or_probe_id": "ENSG00000139865",
+        "gene_symbol": "TTC6",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.003942330834274464,
+        "mean_signed_shap": 0.003942330834274464,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000134533.6",
+        "gene_or_probe_id": "ENSG00000134533",
+        "gene_symbol": "RERG",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.003917836583674185,
+        "mean_signed_shap": 0.003917836583674185,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.6
+      },
+      {
+        "feature": "RNA::ENSG00000117650.13",
+        "gene_or_probe_id": "ENSG00000117650",
+        "gene_symbol": "NEK2",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.003911379361109773,
+        "mean_signed_shap": 0.0033135428952914357,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [],
+        "cv_stability": 0.0
+      },
+      {
+        "feature": "RNA::ENSG00000093009.11",
+        "gene_or_probe_id": "ENSG00000093009",
+        "gene_symbol": "CDC45",
+        "modality_source": "RNA",
+        "mean_abs_shap": 0.003908241138380134,
+        "mean_signed_shap": 0.0026972700809741973,
+        "direction": "toward",
+        "pathway_mappable": true,
+        "pathways": [
+          "Cell cycle"
+        ],
+        "cv_stability": 0.0
+      }
+    ]
+  }
+}
