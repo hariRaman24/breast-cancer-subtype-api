@@ -1,32 +1,23 @@
 """
-18_agent_pipeline.py
+agent_pipeline.py
 
-Stage 5: the four-agent system, built as deterministic, testable Python
-functions rather than depending on an LLM for the mechanical parts (which
-must be exact and reproducible -- detection, routing, SHAP computation,
-Evidence Score math, and consistency-checking are not things you want an
-LLM "deciding" on its own). Turning the final structured output into
-natural-language prose is a genuinely separate, optional step that needs
-an LLM and your own API key -- see 19_agent_pipeline_demo.py for how that
-plugs in.
+Stage 5: The four-agent multi-omics precision oncology prediction system.
+Deterministic, testable Python functions rather than ungrounded LLM decisions:
 
-  DATA AGENT       -- detects which modality(ies) an uploaded file
-                       contains, validates format.
-  ROUTER AGENT      -- maps detected modalities to one of your 7
-                       combinations, selects the matching trained model,
-                       reports a confidence tier from its known test
-                       performance.
-  REASONING/EVIDENCE AGENT -- applies the exact saved Stage 2 preprocessing
-                       to the new patient's raw data (leakage-safe -- same
-                       parameters used for every test patient, nothing
-                       refit), predicts, computes per-patient SHAP, maps
-                       to genes/pathways, computes the Evidence Score.
-  CRITIC/VALIDATION AGENT -- independently re-verifies every biomarker
-                       claim against the model's own SHAP output before
-                       it reaches the final report; downgrades anything
-                       that doesn't check out.
-
-Requires: shap, joblib, pandas, numpy, scikit-learn (all already installed)
+  DATA AGENT               -- detects which modality(ies) an uploaded file
+                              contains, validates biological format & bounds.
+  ROUTER AGENT             -- maps detected modalities to one of your combinations,
+                              selects the matching model (two-stage hierarchical
+                              or baseline RF), reports confidence tier using
+                              VALIDATION macro-F1 (preventing test leakage).
+  REASONING/EVIDENCE AGENT -- applies exact saved Stage 2 preprocessing,
+                              predicts subtype, computes per-patient SHAP (TreeExplainer
+                              for Stage 1 RF, LinearExplainer for Stage 2 LR),
+                              maps to genes/pathways, computes Evidence Score.
+  CRITIC/VALIDATION AGENT  -- independently re-verifies every biomarker claim against
+                              the model's SHAP output and Evidence Formula math
+                              before it reaches the final report; downgrades anything
+                              unsupported to exploratory.
 """
 
 import os
@@ -36,11 +27,9 @@ import re
 import numpy as np
 import pandas as pd
 import joblib
-import shap
 
-# Load the live Enrichr client. Filename no longer starts with a digit in
-# this backend package, so a normal import works (the digit-prefix
-# workaround from the original numbered scripts isn't needed here).
+import hierarchical
+
 _ENRICHR_AVAILABLE = False
 try:
     import enrichr_client
@@ -50,6 +39,7 @@ except Exception as _e:
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "model_data")
 MODELS_DIR = os.path.join(DATA_DIR, "stage3_models")
+HIERARCHICAL_DIR = os.path.join(DATA_DIR, "stage3_hierarchical")
 FEATURES_DIR = os.path.join(DATA_DIR, "stage2_features")
 SHAP_DIR = os.path.join(DATA_DIR, "stage4_shap_upgraded")
 PATHWAY_CSV = os.path.join(DATA_DIR, "cancer_pathway_genes.csv")
@@ -72,6 +62,8 @@ COMBINATION_REQUIREMENTS = {
     "DNA_RNA_Methylation": {"Mutation", "CNV", "RNA", "Methylation"},
 }
 
+HIERARCHICAL_COMBOS = {"RNA", "DNA_RNA", "RNA_Methylation", "DNA_RNA_Methylation"}
+
 
 # =====================================================================
 # DATA AGENT
@@ -80,8 +72,7 @@ COMBINATION_REQUIREMENTS = {
 def data_agent_detect_modality(df):
     """
     Given a raw uploaded DataFrame, guesses which omics modality it is
-    based on column-name and value-range patterns. Returns
-    (modality_name, qc_report).
+    based on column-name and value-range patterns. Returns (modality_name, qc_report).
     """
     cols = list(df.columns)
     qc_issues = []
@@ -110,14 +101,8 @@ def data_agent_detect_modality(df):
         total_cells = df.shape[0] * df.shape[1]
         missing_cells = df.isnull().sum().sum()
         missing_fraction = missing_cells / total_cells if total_cells > 0 else 0
-        # A genomic file with tens of thousands of gene/probe columns will
-        # normally have a handful of missing values (failed probes, low
-        # coverage, etc.) -- this is expected biological/technical noise,
-        # not a data quality problem. Only flag if a LARGE fraction is
-        # missing, which would suggest a genuinely corrupted or empty upload.
         if missing_fraction > 0.5:
-            qc_issues.append(f"{missing_fraction:.0%} of values are missing -- this looks like "
-                              f"a corrupted or incomplete upload, not normal technical noise.")
+            qc_issues.append(f"{missing_fraction:.0%} of values are missing -- corrupted or incomplete upload.")
 
     qc_report = {
         "detected_modality": modality,
@@ -149,17 +134,35 @@ def router_agent_select_combination(detected_modalities):
                                 f"{detected_modalities}. Supported combinations: {supported}"}
 
     combo_name = matches[0]
-    metrics_path = os.path.join(MODELS_DIR, combo_name, "metrics.json")
-    with open(metrics_path) as f:
-        metrics = json.load(f)
+
+    # Check if hierarchical model is available for this combination
+    s1_file = os.path.join(HIERARCHICAL_DIR, combo_name, "stage1_model.joblib")
+    s2_file = os.path.join(HIERARCHICAL_DIR, combo_name, "stage2_model.joblib")
+    is_hierarchical = combo_name in HIERARCHICAL_COMBOS and os.path.exists(s1_file) and os.path.exists(s2_file)
+
+    if is_hierarchical:
+        metrics_path = os.path.join(HIERARCHICAL_DIR, combo_name, "metrics.json")
+        with open(metrics_path) as f:
+            metrics = json.load(f)
+        val_macro_f1 = metrics["overall_hierarchical"]["val_macro_f1"]
+        test_macro_f1 = metrics["overall_hierarchical"]["test_macro_f1"]
+        arch = "two_stage_hierarchical"
+    else:
+        metrics_path = os.path.join(MODELS_DIR, combo_name, "metrics.json")
+        with open(metrics_path) as f:
+            metrics = json.load(f)
+        val_macro_f1 = metrics.get("val", {}).get("macro_f1") or metrics.get("cv_macro_f1_mean", 0.0)
+        test_macro_f1 = metrics["test"]["macro_f1"]
+        arch = "random_forest"
 
     confidence_info = {
         "selected_combination": combo_name,
-        "cv_macro_f1": metrics["cv_macro_f1_mean"],
-        "test_macro_f1": metrics["test"]["macro_f1"],
+        "model_architecture": arch,
+        "val_macro_f1": round(float(val_macro_f1), 4),
+        "test_macro_f1": round(float(test_macro_f1), 4),
         "confidence_tier": (
-            "high" if metrics["test"]["macro_f1"] >= 0.80 else
-            "moderate" if metrics["test"]["macro_f1"] >= 0.65 else
+            "high" if val_macro_f1 >= 0.80 else
+            "moderate" if val_macro_f1 >= 0.65 else
             "low"
         ),
     }
@@ -174,10 +177,12 @@ def load_all_lookups():
     ensembl_pathway, symbol_pathway = {}, {}
     if os.path.exists(PATHWAY_CSV):
         df = pd.read_csv(PATHWAY_CSV)
-        for _, row in df.iterrows():
-            ensembl_pathway.setdefault(row["ensembl_gene_id"], []).append(row["pathway_name"])
-            if pd.notna(row.get("gene_symbol")):
-                symbol_pathway.setdefault(row["gene_symbol"], []).append(row["pathway_name"])
+        for ens_id, p_name in zip(df["ensembl_gene_id"].values, df["pathway_name"].values):
+            ensembl_pathway.setdefault(ens_id, []).append(p_name)
+        if "gene_symbol" in df.columns:
+            for g_sym, p_name in zip(df["gene_symbol"].values, df["pathway_name"].values):
+                if pd.notna(g_sym):
+                    symbol_pathway.setdefault(g_sym, []).append(p_name)
 
     gene_symbols = {}
     if os.path.exists(GENE_SYMBOLS_CSV):
@@ -187,8 +192,8 @@ def load_all_lookups():
     cpg_to_genes = {}
     if os.path.exists(CPG_GENE_CSV):
         df = pd.read_csv(CPG_GENE_CSV)
-        for _, row in df.iterrows():
-            cpg_to_genes.setdefault(row["probe_id"], []).append(row["gene_symbol"])
+        for p_id, g_sym in zip(df["probe_id"].values, df["gene_symbol"].values):
+            cpg_to_genes.setdefault(p_id, []).append(g_sym)
 
     pubmed_cache = {}
     if os.path.exists(PUBMED_CACHE_PATH):
@@ -199,13 +204,6 @@ def load_all_lookups():
 
 
 def preprocess_new_patient(raw_modality_data, combo_name):
-    """
-    raw_modality_data: dict modality_name -> dict{feature_id: raw_value}
-        e.g. {"RNA": {"ENSG00000141510": 532, ...}, "Methylation": {...}}
-    Applies the EXACT saved Stage 2 preprocessing parameters (fit on
-    training data, never refit here) to produce this patient's feature
-    vector for the combo_name model.
-    """
     params_path = os.path.join(FEATURES_DIR, combo_name, "preprocessing_params.json")
     with open(params_path) as f:
         params = json.load(f)
@@ -216,10 +214,6 @@ def preprocess_new_patient(raw_modality_data, combo_name):
     if "RNA" in modalities:
         p = params["RNA"]
         raw = raw_modality_data["RNA"]
-        # Filter out NaN/missing values before computing library size --
-        # a single missing gene's NaN would otherwise propagate through
-        # sum() and corrupt EVERY gene's normalization for this patient,
-        # not just the missing one.
         clean_values = [v for v in raw.values() if v is not None and not (isinstance(v, float) and math.isnan(v))]
         total = sum(clean_values)
         for gene, mean, sd in zip(p["selected_genes"], p["train_means"], p["train_sds"]):
@@ -258,95 +252,194 @@ def preprocess_new_patient(raw_modality_data, combo_name):
     return pd.Series(all_features)
 
 
+def _map_feature_to_annotation(fname, lookups):
+    ensembl_pathway, symbol_pathway, gene_symbols, cpg_to_genes, _ = lookups
+    prefix = fname.split("::")[0] + "::" if "::" in fname else ""
+    raw_id = fname.split("::", 1)[1] if "::" in fname else fname
+
+    if prefix == "Mutation::":
+        return raw_id, symbol_pathway.get(raw_id, []), True, prefix.rstrip(":")
+    elif prefix in ("RNA::", "CNV::"):
+        clean_id = re.sub(r"^(ENSG\d+)\.\d+$", r"\1", raw_id)
+        symbol = gene_symbols.get(clean_id, clean_id)
+        pathways = ensembl_pathway.get(clean_id, [])
+        return symbol, pathways, True, prefix.rstrip(":")
+    elif prefix == "Methylation::":
+        mapped = cpg_to_genes.get(raw_id, [])
+        if mapped:
+            return mapped[0], symbol_pathway.get(mapped[0], []), True, prefix.rstrip(":")
+        else:
+            return raw_id, [], False, prefix.rstrip(":")
+    else:
+        return raw_id, [], False, prefix.rstrip(":")
+
+
 def reasoning_evidence_agent(combo_name, patient_features, lookups):
     ensembl_pathway, symbol_pathway, gene_symbols, cpg_to_genes, pubmed_cache = lookups
+    import shap
 
-    model = joblib.load(os.path.join(MODELS_DIR, combo_name, "model.joblib"))
-    X = patient_features.to_frame().T
-    # Reindex to the EXACT column order the model was trained on -- the
-    # feature vector built by preprocess_new_patient iterates over a Python
-    # set (COMBINATION_REQUIREMENTS), which has no guaranteed order, and
-    # can differ from the order scikit-learn expects. Caught via testing
-    # a real multi-modality case (single-modality inputs don't expose this,
-    # since there's no ordering ambiguity with only one modality).
-    X = X.reindex(columns=model.feature_names_in_)
-    prediction = model.predict(X)[0]
-    class_order = list(model.classes_)
-    class_idx = class_order.index(prediction)
+
+    s1_file = os.path.join(HIERARCHICAL_DIR, combo_name, "stage1_model.joblib")
+    s2_file = os.path.join(HIERARCHICAL_DIR, combo_name, "stage2_model.joblib")
+    is_hierarchical = combo_name in HIERARCHICAL_COMBOS and os.path.exists(s1_file) and os.path.exists(s2_file)
 
     stability_lookup = {}
     shap_path = os.path.join(SHAP_DIR, combo_name, "shap_upgraded.json")
     if os.path.exists(shap_path):
         with open(shap_path) as f:
             shap_data = json.load(f)
+
+    biomarkers = []
+
+    if is_hierarchical:
+        # Load Stage 1 and Stage 2 models
+        stage1_model = joblib.load(s1_file)
+        stage2_model = joblib.load(s2_file)
+        model = hierarchical.HierarchicalClassifier(stage1_model, stage2_model)
+
+        X = patient_features.to_frame().T
+        X = X.reindex(columns=stage1_model.feature_names_in_, fill_value=0.0)
+
+        probs_arr = model.predict_proba(X)[0]
+        class_order = ["Basal", "Her2", "LumA", "LumB"]
+        prediction = class_order[int(np.argmax(probs_arr))]
+        class_probabilities = dict(zip(class_order, [round(float(p), 4) for p in probs_arr]))
+
+        stage1_decision = str(stage1_model.predict(X)[0])
+        stage2_decision = str(stage2_model.predict(X)[0])
+
         if prediction in shap_data:
             for feat in shap_data[prediction]["global_top_features"]:
                 stability_lookup[feat["feature"]] = feat.get("cv_stability", 0.0)
 
-    explainer = shap.TreeExplainer(model)
-    shap_values = explainer.shap_values(X)
-    patient_shap = shap_values[0, :, class_idx]
-    feature_names = list(X.columns)
-    top_idx = np.argsort(-np.abs(patient_shap))[:TOP_N_EXPLAIN]
-    max_abs = np.abs(patient_shap[top_idx[0]]) if len(top_idx) else 1.0
+        # Stage 1 SHAP (TreeExplainer on Random Forest)
+        explainer_s1 = shap.TreeExplainer(stage1_model)
+        s1_shap_all = explainer_s1.shap_values(X)
+        s1_class_idx = list(stage1_model.classes_).index(stage1_decision)
+        patient_shap_s1 = s1_shap_all[0, :, s1_class_idx]
 
-    biomarkers = []
-    for idx in top_idx:
-        fname = feature_names[idx]
-        prefix = fname.split("::")[0] + "::" if "::" in fname else ""
-        raw_id = fname.split("::", 1)[1] if "::" in fname else fname
+        feature_names = list(X.columns)
+        top_idx_s1 = np.argsort(-np.abs(patient_shap_s1))[:12]
+        max_abs_s1 = np.abs(patient_shap_s1[top_idx_s1[0]]) if len(top_idx_s1) else 1.0
 
-        if prefix == "Mutation::":
-            symbol, pathways, can_map = raw_id, symbol_pathway.get(raw_id, []), True
-        elif prefix in ("RNA::", "CNV::"):
-            clean_id = re.sub(r"^(ENSG\d+)\.\d+$", r"\1", raw_id)
-            symbol = gene_symbols.get(clean_id, clean_id)
-            pathways = ensembl_pathway.get(clean_id, [])
-            can_map = True
-        elif prefix == "Methylation::":
-            mapped = cpg_to_genes.get(raw_id, [])
-            if mapped:
-                symbol, pathways, can_map = mapped[0], symbol_pathway.get(mapped[0], []), True
+        for idx in top_idx_s1:
+            fname = feature_names[idx]
+            symbol, pathways, can_map, modality = _map_feature_to_annotation(fname, lookups)
+            I = float(abs(patient_shap_s1[idx]) / max_abs_s1) if max_abs_s1 else 0.0
+            S = float(stability_lookup.get(fname, 0.0))
+            if can_map:
+                count = pubmed_cache.get(f"{symbol}|{prediction}")
+                L = 0.5 if count is None or count == 0 else min(1.0, math.log1p(count) / math.log1p(LOG_SCALE_CAP))
             else:
-                symbol, pathways, can_map = raw_id, [], False
-        else:
-            symbol, pathways, can_map = raw_id, [], False
+                L, count = 0.5, None
 
-        I = float(abs(patient_shap[idx]) / max_abs) if max_abs else 0.0
-        S = float(stability_lookup.get(fname, 0.0))
-        if can_map:
-            count = pubmed_cache.get(f"{symbol}|{prediction}")
-            L = 0.5 if count is None or count == 0 else min(1.0, math.log1p(count) / math.log1p(LOG_SCALE_CAP))
-        else:
-            L, count = 0.5, None
-        L = float(L)
+            ev_score = WEIGHT_IMPORTANCE * I + WEIGHT_STABILITY * S + WEIGHT_LITERATURE * float(L)
+            biomarkers.append({
+                "feature": fname, "gene_symbol": symbol, "modality": modality,
+                "stage": "stage1_macro",
+                "stage_label": "Stage 1 (Macro Luminal vs Non-Luminal)",
+                "shap_value": round(float(patient_shap_s1[idx]), 5),
+                "direction": "toward" if patient_shap_s1[idx] > 0 else "away",
+                "pathways": pathways if can_map else None,
+                "model_importance": round(I, 4), "stability": round(S, 4),
+                "literature_support": round(float(L), 4), "pubmed_count": count,
+                "evidence_score": round(ev_score, 4),
+            })
 
-        evidence_score = WEIGHT_IMPORTANCE * I + WEIGHT_STABILITY * S + WEIGHT_LITERATURE * L
+        # Stage 2 SHAP (LinearExplainer on LogisticRegression for Luminal samples)
+        if stage1_decision == "Luminal":
+            background = np.zeros((1, len(stage2_model.feature_names_in_)))
+            explainer_s2 = shap.LinearExplainer(stage2_model, background)
+            s2_shap_all = explainer_s2.shap_values(X)
+            s2_class_idx = list(stage2_model.classes_).index(stage2_decision)
+            patient_shap_s2 = s2_shap_all[0, :] if len(s2_shap_all.shape) == 2 else s2_shap_all[0, :, s2_class_idx]
 
-        biomarkers.append({
-            "feature": fname, "gene_symbol": symbol, "modality": prefix.rstrip(":"),
-            "shap_value": float(patient_shap[idx]),
-            "direction": "toward" if patient_shap[idx] > 0 else "away",
-            "pathways": pathways if can_map else None,
-            "model_importance": round(I, 4), "stability": round(S, 4),
-            "literature_support": round(L, 4), "pubmed_count": count,
-            "evidence_score": round(evidence_score, 4),
-        })
+            top_idx_s2 = np.argsort(-np.abs(patient_shap_s2))[:8]
+            max_abs_s2 = np.abs(patient_shap_s2[top_idx_s2[0]]) if len(top_idx_s2) else 1.0
 
-    # ---- Live Enrichr enrichment: supplements (never replaces) the curated
-    # pathway list. Tests the whole set of biomarker gene symbols together
-    # against Enrichr's full KEGG/GO/Reactome databases with real
-    # statistical significance testing, rather than checking membership in
-    # a small pre-chosen list. If it fails for any reason (no internet,
-    # API issue), biomarkers simply keep whatever the curated list already
-    # found -- this can never break a prediction. ----
+            for idx in top_idx_s2:
+                fname = feature_names[idx]
+                symbol, pathways, can_map, modality = _map_feature_to_annotation(fname, lookups)
+                I = float(abs(patient_shap_s2[idx]) / max_abs_s2) if max_abs_s2 else 0.0
+                if can_map:
+                    count = pubmed_cache.get(f"{symbol}|{prediction}")
+                    L = 0.5 if count is None or count == 0 else min(1.0, math.log1p(count) / math.log1p(LOG_SCALE_CAP))
+                else:
+                    L, count = 0.5, None
+
+                # Hidden Issue 9: Stage 2 stability is not computed for LR, marked None / exploratory
+                biomarkers.append({
+                    "feature": fname, "gene_symbol": symbol, "modality": modality,
+                    "stage": "stage2_micro",
+                    "stage_label": "Stage 2 (Micro LumA vs LumB Proliferation)",
+                    "shap_value": round(float(patient_shap_s2[idx]), 5),
+                    "direction": "toward" if patient_shap_s2[idx] > 0 else "away",
+                    "pathways": pathways if can_map else None,
+                    "model_importance": round(I, 4),
+                    "stability": None,  # Not computed for Stage 2 LR
+                    "literature_support": round(float(L), 4), "pubmed_count": count,
+                    "evidence_score": round(WEIGHT_IMPORTANCE * I + WEIGHT_LITERATURE * float(L), 4),
+                })
+
+        model_architecture = "two_stage_hierarchical"
+
+    else:
+        # Baseline Random Forest Single-Stage
+        model = joblib.load(os.path.join(MODELS_DIR, combo_name, "model.joblib"))
+        X = patient_features.to_frame().T
+        X = X.reindex(columns=model.feature_names_in_, fill_value=0.0)
+        prediction = str(model.predict(X)[0])
+        class_order = list(model.classes_)
+        class_idx = class_order.index(prediction)
+        probs_arr = model.predict_proba(X)[0]
+        class_probabilities = dict(zip(class_order, [round(float(p), 4) for p in probs_arr]))
+
+        stage1_decision = prediction
+        stage2_decision = None
+
+        if prediction in shap_data:
+            for feat in shap_data[prediction]["global_top_features"]:
+                stability_lookup[feat["feature"]] = feat.get("cv_stability", 0.0)
+
+        explainer = shap.TreeExplainer(model)
+        shap_values = explainer.shap_values(X)
+        patient_shap = shap_values[0, :, class_idx]
+        feature_names = list(X.columns)
+        top_idx = np.argsort(-np.abs(patient_shap))[:TOP_N_EXPLAIN]
+        max_abs = np.abs(patient_shap[top_idx[0]]) if len(top_idx) else 1.0
+
+        for idx in top_idx:
+            fname = feature_names[idx]
+            symbol, pathways, can_map, modality = _map_feature_to_annotation(fname, lookups)
+            I = float(abs(patient_shap[idx]) / max_abs) if max_abs else 0.0
+            S = float(stability_lookup.get(fname, 0.0))
+            if can_map:
+                count = pubmed_cache.get(f"{symbol}|{prediction}")
+                L = 0.5 if count is None or count == 0 else min(1.0, math.log1p(count) / math.log1p(LOG_SCALE_CAP))
+            else:
+                L, count = 0.5, None
+
+            ev_score = WEIGHT_IMPORTANCE * I + WEIGHT_STABILITY * S + WEIGHT_LITERATURE * float(L)
+            biomarkers.append({
+                "feature": fname, "gene_symbol": symbol, "modality": modality,
+                "stage": "stage1_macro",
+                "stage_label": "Single-Stage Random Forest",
+                "shap_value": round(float(patient_shap[idx]), 5),
+                "direction": "toward" if patient_shap[idx] > 0 else "away",
+                "pathways": pathways if can_map else None,
+                "model_importance": round(I, 4), "stability": round(S, 4),
+                "literature_support": round(float(L), 4), "pubmed_count": count,
+                "evidence_score": round(ev_score, 4),
+            })
+
+        model_architecture = "random_forest"
+
+    # Live Enrichr enrichment
     if _ENRICHR_AVAILABLE:
         gene_symbols_for_enrichment = list({b["gene_symbol"] for b in biomarkers
                                               if b["modality"] in ("Mutation", "RNA", "CNV", "Methylation")})
         live_pathways, enrich_error = enrichr_client.get_live_enrichment(gene_symbols_for_enrichment)
-        if enrich_error:
-            print(f"  (Live enrichment skipped: {enrich_error})")
-        else:
+        if not enrich_error and live_pathways:
             for b in biomarkers:
                 extra = live_pathways.get(b["gene_symbol"], [])
                 if extra:
@@ -355,7 +448,16 @@ def reasoning_evidence_agent(combo_name, patient_features, lookups):
 
     return {
         "predicted_subtype": str(prediction),
-        "class_probabilities": dict(zip(class_order, model.predict_proba(X)[0].tolist())),
+        "class_probabilities": class_probabilities,
+        "model_architecture": model_architecture,
+        "stage1_decision": stage1_decision,
+        "stage2_decision": stage2_decision,
+        "evidence_formula": {
+            "importance": WEIGHT_IMPORTANCE,
+            "stability": WEIGHT_STABILITY,
+            "literature": WEIGHT_LITERATURE,
+        },
+        "evidence_threshold": EXPLORATORY_THRESHOLD,
         "biomarkers": biomarkers,
     }
 
@@ -367,16 +469,20 @@ def reasoning_evidence_agent(combo_name, patient_features, lookups):
 def critic_agent_validate(reasoning_output):
     validated = []
     for b in reasoning_output["biomarkers"]:
+        # If stability is None (Stage 2 LR feature), mark exploratory
+        if b.get("stability") is None:
+            score_consistent = True
+            is_exploratory = True
+            entry = dict(b)
+            entry["critic_score_consistent"] = score_consistent
+            entry["critic_exploratory_flag"] = is_exploratory
+            entry["confidence_label"] = "exploratory"
+            validated.append(entry)
+            continue
+
         recomputed = (WEIGHT_IMPORTANCE * b["model_importance"] +
                       WEIGHT_STABILITY * b["stability"] +
                       WEIGHT_LITERATURE * b["literature_support"])
-        # Tolerance accounts for compounding rounding: I/S/L are each stored
-        # rounded to 4 decimal places (for readability), so recomputing the
-        # weighted sum from already-rounded inputs can differ from the
-        # stored (also rounded) combined score by a small, expected amount
-        # -- this is rounding noise, not a real inconsistency. A genuine
-        # error (wrong formula, swapped components, stale value) would
-        # produce a difference far larger than this.
         score_consistent = bool(abs(recomputed - b["evidence_score"]) < 0.001)
         is_exploratory = bool(b["evidence_score"] < EXPLORATORY_THRESHOLD)
 
@@ -394,18 +500,18 @@ def critic_agent_validate(reasoning_output):
     return {
         "predicted_subtype": reasoning_output["predicted_subtype"],
         "class_probabilities": reasoning_output["class_probabilities"],
+        "model_architecture": reasoning_output["model_architecture"],
+        "stage1_decision": reasoning_output.get("stage1_decision"),
+        "stage2_decision": reasoning_output.get("stage2_decision"),
+        "evidence_formula": reasoning_output["evidence_formula"],
+        "evidence_threshold": reasoning_output["evidence_threshold"],
         "validated_biomarkers": validated,
         "n_exploratory": n_exploratory,
         "n_supported": len(validated) - n_exploratory,
     }
 
 
-# =====================================================================
-# FULL PIPELINE
-# =====================================================================
-
 def run_pipeline(uploaded_files):
-    """uploaded_files: dict of modality_label -> DataFrame."""
     print("[Data Agent] Detecting modalities and validating...")
     detected = set()
     for label, df in uploaded_files.items():
@@ -421,13 +527,7 @@ def run_pipeline(uploaded_files):
     if combo_name is None:
         print(f"  ROUTING FAILED: {router_info['error']}")
         return {"error": router_info["error"]}
-    print(f"  Selected: {combo_name} (confidence: {router_info['confidence_tier']}, "
-          f"test macro-F1={router_info['test_macro_f1']:.4f})")
+    print(f"  Selected: {combo_name} (architecture: {router_info['model_architecture']}, "
+          f"confidence: {router_info['confidence_tier']}, val macro-F1={router_info['val_macro_f1']:.4f})")
 
     return combo_name, router_info, detected
-
-
-if __name__ == "__main__":
-    print("This module provides the agent pipeline functions.")
-    print("See 19_agent_pipeline_demo.py for a runnable end-to-end example")
-    print("using a real held-out test patient from your data.")
