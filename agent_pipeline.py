@@ -20,10 +20,12 @@ Deterministic, testable Python functions rather than ungrounded LLM decisions:
                               unsupported to exploratory.
 """
 
-import os
+import csv
 import json
 import math
+import os
 import re
+from functools import lru_cache
 import numpy as np
 import pandas as pd
 import joblib
@@ -64,10 +66,71 @@ COMBINATION_REQUIREMENTS = {
 
 HIERARCHICAL_COMBOS = {"RNA", "DNA_RNA", "RNA_Methylation", "DNA_RNA_Methylation"}
 
+METHYLATION_RANGE_ISSUE = "Methylation beta-values expected in [0,1]; found values outside this range."
+# Match the missing-value markers accepted by the other CSV upload paths.
+CSV_MISSING_VALUES = frozenset({
+    "", "#N/A", "#N/A N/A", "#NA", "-1.#IND", "-1.#QNAN", "-NaN", "-nan",
+    "1.#IND", "1.#QNAN", "<NA>", "N/A", "NA", "NULL", "NaN", "None",
+    "n/a", "nan", "null",
+})
+
 
 # =====================================================================
 # DATA AGENT
 # =====================================================================
+
+def _has_cpg_columns(columns):
+    return any(str(c).startswith("cg") and str(c)[2:10].isdigit() for c in columns[:50])
+
+
+def read_methylation_upload(stream):
+    """Check the first sample and retain only probes used by the saved models.
+
+    Return None when there is no CpG header, so the general modality detector
+    can handle the file as it did before.
+    """
+    reader = csv.reader(stream, strict=True)
+    columns = next((row for row in reader if row), [])
+    if not _has_cpg_columns(columns):
+        return None
+
+    row = next((values for values in reader if values), [])
+    issues = []
+    raw = {}
+    if not row:
+        issues.append("Methylation CSV has no sample row.")
+    elif len(row) > len(columns):
+        issues.append("Methylation sample has more values than the header has columns.")
+    else:
+        required_probes = _model_methylation_probes()
+        missing = len(columns) - len(row)
+        outside_range = False
+        invalid_probe = False
+        for name, value in zip(columns, row):
+            if value in CSV_MISSING_VALUES:
+                missing += 1
+                if name in required_probes:
+                    raw.setdefault(name, math.nan)
+                continue
+            try:
+                beta = float(value)
+            except ValueError:
+                if name in required_probes:
+                    invalid_probe = True
+                continue
+            outside_range |= beta < -0.01 or beta > 1.01
+            if name in required_probes:
+                raw.setdefault(name, beta)
+        if outside_range:
+            issues.append(METHYLATION_RANGE_ISSUE)
+        if invalid_probe:
+            issues.append("A model-required methylation probe has a non-numeric beta-value.")
+        missing_fraction = missing / len(columns)
+        if missing_fraction > 0.5:
+            issues.append(f"{missing_fraction:.0%} of values are missing -- corrupted or incomplete upload.")
+
+    return raw, {"detected_modality": "Methylation", "qc_passed": not issues, "issues": issues}
+
 
 def data_agent_detect_modality(df):
     """
@@ -76,15 +139,14 @@ def data_agent_detect_modality(df):
     """
     cols = list(df.columns)
     qc_issues = []
-    is_cpg_like = any(str(c).startswith("cg") and str(c)[2:10].isdigit() for c in cols[:50])
 
     modality = None
-    if is_cpg_like:
+    if _has_cpg_columns(cols):
         modality = "Methylation"
         vals = df.select_dtypes(include=[np.number]).values.flatten()
         vals = vals[~np.isnan(vals)]
         if len(vals) > 0 and (vals.min() < -0.01 or vals.max() > 1.01):
-            qc_issues.append("Methylation beta-values expected in [0,1]; found values outside this range.")
+            qc_issues.append(METHYLATION_RANGE_ISSUE)
     elif "Hugo_Symbol" in cols or "gene_symbol" in cols:
         modality = "Mutation"
     elif any(c.startswith("ENSG") for c in cols):
@@ -173,6 +235,22 @@ def router_agent_select_combination(detected_modalities):
 # REASONING / EVIDENCE AGENT
 # =====================================================================
 
+def _load_preprocessing_params(combo_name):
+    params_path = os.path.join(FEATURES_DIR, combo_name, "preprocessing_params.json")
+    with open(params_path) as f:
+        return json.load(f)
+
+
+@lru_cache(maxsize=1)
+def _model_methylation_probes():
+    return frozenset(
+        probe
+        for combo, modalities in COMBINATION_REQUIREMENTS.items()
+        if "Methylation" in modalities
+        for probe in _load_preprocessing_params(combo)["Methylation"]["selected_probes"]
+    )
+
+
 def load_all_lookups():
     ensembl_pathway, symbol_pathway = {}, {}
     if os.path.exists(PATHWAY_CSV):
@@ -191,9 +269,12 @@ def load_all_lookups():
 
     cpg_to_genes = {}
     if os.path.exists(CPG_GENE_CSV):
-        df = pd.read_csv(CPG_GENE_CSV)
-        for p_id, g_sym in zip(df["probe_id"].values, df["gene_symbol"].values):
-            cpg_to_genes.setdefault(p_id, []).append(g_sym)
+        required_probes = _model_methylation_probes()
+        with pd.read_csv(CPG_GENE_CSV, chunksize=25_000) as chunks:
+            for chunk in chunks:
+                matches = chunk[chunk["probe_id"].isin(required_probes)]
+                for p_id, g_sym in zip(matches["probe_id"], matches["gene_symbol"]):
+                    cpg_to_genes.setdefault(p_id, []).append(g_sym)
 
     pubmed_cache = {}
     if os.path.exists(PUBMED_CACHE_PATH):
@@ -204,9 +285,7 @@ def load_all_lookups():
 
 
 def preprocess_new_patient(raw_modality_data, combo_name):
-    params_path = os.path.join(FEATURES_DIR, combo_name, "preprocessing_params.json")
-    with open(params_path) as f:
-        params = json.load(f)
+    params = _load_preprocessing_params(combo_name)
 
     modalities = COMBINATION_REQUIREMENTS[combo_name]
     all_features = {}

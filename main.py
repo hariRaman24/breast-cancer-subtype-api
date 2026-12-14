@@ -135,6 +135,24 @@ async def predict(
         for arg_name, upload in file_map.items():
             if upload is None:
                 continue
+            if arg_name == "methylation":
+                stream = io.TextIOWrapper(upload.file, encoding="utf-8-sig", newline="")
+                try:
+                    parsed = agents.read_methylation_upload(stream)
+                except (UnicodeError, csv.Error) as exc:
+                    return JSONResponse(status_code=400, content={
+                        "error": f"Could not read the methylation CSV. {exc}",
+                    })
+                finally:
+                    stream.detach()
+                if parsed is not None:
+                    raw, qc = parsed
+                    qc_report[arg_name] = qc
+                    if qc["qc_passed"]:
+                        detected_modalities.add("Methylation")
+                        raw_modality_data["Methylation"] = raw
+                    continue
+                await upload.seek(0)
             content = await upload.read()
 
             if arg_name == "mutation":
